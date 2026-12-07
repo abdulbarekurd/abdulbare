@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "پڕۆفایلی بەکارهێنەر، ئامانجەکان، کالۆری و ڕێکخستنی کارەکتەری دۆست",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "goal": { "type": "string", "enum": ["bulking", "cutting", "keto", "weight_loss", "maintenance"] },
+        "weightKg": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["male", "female"] },
+        "activityLevel": { "type": "string", "enum": ["sedentary", "light", "moderate", "active", "athlete"] },
+        "ketoMode": { "type": "boolean" },
+        "calorieTarget": { "type": "number" },
+        "proteinTarget": { "type": "number" },
+        "carbsTarget": { "type": "number" },
+        "fatsTarget": { "type": "number" },
+        "waterTargetCups": { "type": "number" },
+        "foodPreferences": { "type": "string", "maxLength": 300 },
+        "mascotStyle": { "type": "string", "enum": ["panda", "blob", "tiger"] },
+        "mascotColor": { "type": "string", "enum": ["lime", "cyan", "orange"] },
+        "streakDays": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "goal", "weightKg", "heightCm", "age", "gender", "activityLevel", "ketoMode", "calorieTarget", "proteinTarget", "carbsTarget", "fatsTarget", "waterTargetCups", "mascotStyle", "mascotColor", "streakDays", "lastActiveDate", "createdAt", "updatedAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "تۆماری ڕۆژانەی ئاو، کێش، خەو و خووەکان",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "waterCups": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "sleepHours": { "type": "number" },
+        "workoutCompleted": { "type": "boolean" },
+        "ketoCompliant": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "waterCups", "weightKg", "sleepHours", "workoutCompleted", "ketoCompliant", "updatedAt"]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "ژەم و خواردنی تۆمارکراوی ڕۆژانە بە کالۆری و ماکرۆ",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "nameKu": { "type": "string", "maxLength": 120 },
+        "servingLabel": { "type": "string", "maxLength": 80 },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fiber": { "type": "number" },
+        "fats": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "mealType", "nameKu", "servingLabel", "calories", "protein", "carbs", "fiber", "fats", "createdAt"]
+    },
+    "WorkoutLog": {
+      "title": "WorkoutLog",
+      "description": "تۆماری ڕاهێنانە تەواوبووەکانی هۆڵ و ڕیکۆردە کەسییەکان",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "dateKey": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "titleKu": { "type": "string", "maxLength": 120 },
+        "durationSec": { "type": "number" },
+        "totalVolumeKg": { "type": "number" },
+        "completedSets": { "type": "number" },
+        "exercisesCount": { "type": "number" },
+        "isPR": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "dateKey", "titleKu", "durationSec", "totalVolumeKg", "completedSets", "exercisesCount", "isPR", "createdAt"]
+    },
+    "AiPlan": {
+      "title": "AiPlan",
+      "description": "پلانی ڕۆژانەی دروستکراو لەلایەن یارمەتیدەری زیرەک",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "goal": { "type": "string", "enum": ["bulking", "cutting", "keto", "weight_loss", "maintenance"] },
+        "summaryKu": { "type": "string", "maxLength": 1000 },
+        "calorieTarget": { "type": "number" },
+        "proteinTarget": { "type": "number" },
+        "carbsTarget": { "type": "number" },
+        "fatsTarget": { "type": "number" },
+        "ketoNetCarbLimit": { "type": "number" },
+        "hydrationTargetCups": { "type": "number" },
+        "sleepHoursTarget": { "type": "number" },
+        "mealsSchedule": { "type": "array" },
+        "workoutRoutine": { "type": "array" },
+        "tipsKu": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "goal", "summaryKu", "calorieTarget", "proteinTarget", "carbsTarget", "fatsTarget", "ketoNetCarbLimit", "hydrationTargetCups", "sleepHoursTarget", "mealsSchedule", "workoutRoutine", "tipsKu", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "پەیامەکانی گفتوگۆ لەگەڵ یارمەتیدەری تۆ",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "پڕۆفایلی تایبەتی بەکارهێنەر و ئامانجەکان"
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "تۆمارە ڕۆژانەکانی ئاو، کێش، خەو و خووەکان"
+    },
+    "/users/{userId}/mealEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/MealEntry" },
+      "description": "ژەم و خواردنی ڕۆژانە"
+    },
+    "/users/{userId}/workoutLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkoutLog" },
+      "description": "تۆماری ڕاهێنانە تەواوبووەکانی هۆڵ"
+    },
+    "/users/{userId}/aiPlans/{planId}": {
+      "schema": { "$ref": "#/entities/AiPlan" },
+      "description": "پلانی ڕۆژانەی دروستکراو لەلایەن یارمەتیدەری تۆ"
+    },
+    "/users/{userId}/chatMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "مێژووی گفتوگۆی ڕاهێنەری زیرەک"
+    }
+  }
+}
